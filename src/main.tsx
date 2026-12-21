@@ -5,6 +5,23 @@ import { createEpub } from "./epub";
 import "./styles.css";
 
 const ISSUE_TITLE = new Intl.DateTimeFormat("en-US", { month: "long" }).format(new Date());
+const SAMPLE_IMAGE_URL = "https://substackcdn.com/image/fetch/%24s_%21SOSq%21%2Cw_1456%2Cc_limit%2Cf_auto%2Cq_auto%3Agood%2Cfl_progressive%3Asteep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F01f8c857-082e-428a-8bfa-fb9b2386bbf7_2400x1889.jpeg";
+const SAMPLE_ITEM: SavedItem = {
+  id: "sample-starting-from-nix-creative-aliveness",
+  title: "sustaining creative aliveness while working a full time job",
+  publication: "starting from nix",
+  type: "Essay",
+  minutes: 13,
+  imageClass: "image-1",
+  url: "https://www.startingfromnix.com/p/sustaining-creative-aliveness-while",
+  author: "Nix",
+  sourceName: "Substack",
+  imageUrl: SAMPLE_IMAGE_URL,
+  imageUrls: [SAMPLE_IMAGE_URL],
+  contentHtml: "This essay explores how creative work can survive alongside a demanding full-time job. It begins with the practical reality of writing in small pockets—on planes, in hotel bars, and around long workdays.\n\nThe piece looks at artists and writers who made meaningful work while holding other jobs, and asks what becomes possible when writing is treated as a practice of discovery rather than a primary professional identity.\n\nIt closes with practical ways to protect creative energy: notice when your mind is most alert, build small recurring rituals, ask trusted friends for accountability, and let the material of everyday work feed the work you make.",
+  source: "demo",
+  savedAt: new Date("2026-04-15T00:00:00Z").getTime(),
+};
 
 function SavedItemCard({ item, selected, onToggle }: { item: SavedItem; selected: boolean; onToggle: () => void }) {
   return (
@@ -149,7 +166,7 @@ function App() {
     let active = true;
 
     async function loadLocalLibrary() {
-      await db.savedItems.where("source").equals("demo").delete();
+      await db.savedItems.put(SAMPLE_ITEM);
       const localItems = await db.savedItems.orderBy("savedAt").toArray();
       const existingIssue = await db.issues.get("current");
       const localItemIds = new Set(localItems.map((item) => item.id));

@@ -8,7 +8,7 @@ No account is required. Your saved articles stay in this browser.
 
 Open [Offprint](https://magazine-to-kindle.vercel.app/).
 
-The app starts empty. To add your first article, use the Offprint Chrome extension.
+The app includes one sample essay so you can try the issue preview and EPUB download immediately. To add your own articles, use the Offprint Chrome extension.
 
 ## Install the Chrome extension
 
@@ -22,6 +22,10 @@ The extension is included in this repository and currently needs to be loaded ma
 6. Make sure **Offprint Save** appears in your extensions list.
 
 ## Save an article
+
+To try the app without the extension, click the sample article under **Saved for later** and download an EPUB.
+
+To add your own article:
 
 1. Open an essay or poem that you can read in Chrome.
 2. Click the Offprint extension icon, or right-click the page and choose **Save to Offprint**.
