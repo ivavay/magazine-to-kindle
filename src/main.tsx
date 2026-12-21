@@ -22,6 +22,48 @@ const SAMPLE_ITEM: SavedItem = {
   source: "demo",
   savedAt: new Date("2026-04-15T00:00:00Z").getTime(),
 };
+const SAMPLE_ITEMS: SavedItem[] = [
+  SAMPLE_ITEM,
+  {
+    id: "sample-henrik-karlsson-boredom",
+    title: "Bliss—a-second-by-second joy and gratitude at the gift of being alive, conscious—lies on the other side of crushing, crushing boredom",
+    publication: "Escaping Flatland",
+    type: "Essay",
+    minutes: 14,
+    imageClass: "image-2",
+    url: "https://substack.com/@henrikkarlsson/p-227965427",
+    author: "Henrik Karlsson",
+    sourceName: "Substack",
+    imageUrl: "https://substackcdn.com/image/fetch/$s_!NKEl!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc49b9603-9bfa-403d-8486-ca761a942a3f_2000x1510.png",
+    imageUrls: [
+      "https://substackcdn.com/image/fetch/$s_!NKEl!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc49b9603-9bfa-403d-8486-ca761a942a3f_2000x1510.png",
+      "https://substackcdn.com/image/fetch/$s_!o5Ee!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7f8c8239-de4f-4cd1-9b1e-bcd278a1c8c6_1280x925.jpeg",
+      "https://substackcdn.com/image/fetch/$s_!rJb0!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F955b2ed1-4302-43ad-b191-6819e5bea185_1618x1616.jpeg",
+    ],
+    contentHtml: "This essay begins with a night of crushing boredom: a twelve-hour shift spent reading hundreds of pages in a windowless factory cubicle. The experience becomes a way into thinking about David Foster Wallace’s The Pale King and the strange spiritual challenge of modern tedium.\n\nIt distinguishes the boredom that comes from being unstimulated from the kind that forces us to numb ourselves, then asks what attention, empathy, and moral imagination can do in the face of work that feels alienating.\n\nThe essay ultimately turns toward the world outside the cubicle: the predawn sky, the gravel underfoot, and the possibility that choosing presence can help ordinary experience become vivid again.",
+    source: "demo",
+    savedAt: new Date("2026-12-06T00:00:00Z").getTime(),
+  },
+  {
+    id: "sample-serena-chao-allure-of-cities",
+    title: "the allure of cities (to me)",
+    publication: "where is coriils?",
+    type: "Essay",
+    minutes: 10,
+    imageClass: "image-3",
+    url: "https://substack.com/home/post/p-227525008",
+    author: "Serena Chao",
+    sourceName: "Substack",
+    imageUrl: "https://substackcdn.com/image/fetch/$s_!rsCT!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F75eace6f-05ec-4ecd-ab23-3f488173817a_1200x1800.jpeg",
+    imageUrls: [
+      "https://substackcdn.com/image/fetch/$s_!rsCT!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F75eace6f-05ec-4ecd-ab23-3f488173817a_1200x1800.jpeg",
+      "https://substackcdn.com/image/fetch/$s_!vPXY!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F80fbd317-0f53-4ed2-afd7-f80eaf371c0f_2304x4096.jpeg",
+    ],
+    contentHtml: "This essay follows a December journey through Paris, Basel, Strasbourg, Colmar, Stuttgart, Istanbul, Sofia, and Vienna. Travel becomes a way to notice how cities shape the people who live in them—and why the author keeps returning to streets, trains, markets, and unfamiliar places.\n\nAlong the way, the piece considers the tension between a love of travel and the responsibilities of living through climate change. It also reflects on cities as entry points into culture, study, community, and a life built from intentional side quests.\n\nThe result is a personal argument for curiosity: not every desire needs a perfect justification before it can be followed with care.",
+    source: "demo",
+    savedAt: new Date("2026-12-19T00:00:00Z").getTime(),
+  },
+];
 
 function SavedItemCard({ item, selected, onToggle }: { item: SavedItem; selected: boolean; onToggle: () => void }) {
   return (
@@ -166,7 +208,7 @@ function App() {
     let active = true;
 
     async function loadLocalLibrary() {
-      await db.savedItems.put(SAMPLE_ITEM);
+      await db.savedItems.bulkPut(SAMPLE_ITEMS);
       const localItems = await db.savedItems.orderBy("savedAt").toArray();
       const existingIssue = await db.issues.get("current");
       const localItemIds = new Set(localItems.map((item) => item.id));
