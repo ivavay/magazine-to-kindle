@@ -42,7 +42,7 @@ button { color: inherit; font: inherit; }
 .saved-item:nth-child(3) .saved-image::before { background: rgba(70,94,85,.62); transform: rotate(12deg); top: -25%; }
 .saved-item:nth-child(4) .saved-image { background: #c6a99b; }
 .saved-type { color: var(--muted); font-size: 8px; letter-spacing: .06em; text-transform: uppercase; }
-.saved-title { display: block; max-width: none; margin-top: 6px; font: 13px/1.05 Bookerly, Georgia, serif; }
+.saved-title { display: -webkit-box; max-width: none; margin-top: 6px; overflow: hidden; font: 13px/1.05 Bookerly, Georgia, serif; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .saved-author, .saved-time { display: inline; color: var(--muted); font-size: 8px; }
 .saved-time::before { content: " · "; }
 .library-empty { margin: 4px 0; color: var(--muted); font: 13px Bookerly, Georgia, serif; }
