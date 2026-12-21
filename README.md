@@ -1,46 +1,80 @@
 # Offprint
 
-Offprint is a local-first reading app for turning saved essays and poems into personal EPUB issues for Kindle.
+Offprint turns saved essays and poems into a personal reading issue that you can download as an EPUB and read on Kindle.
 
-## Run locally
+No account is required. Your saved articles stay in this browser.
+
+## Try the live app
+
+Open [Offprint](https://magazine-to-kindle.vercel.app/).
+
+The app starts empty. To add your first article, use the Offprint Chrome extension.
+
+## Install the Chrome extension
+
+The extension is included in this repository and currently needs to be loaded manually in Chrome.
+
+1. Download or clone this repository to your computer.
+2. Open `chrome://extensions` in Chrome.
+3. Turn on **Developer mode**.
+4. Click **Load unpacked**.
+5. Select the repository's `extension` folder.
+6. Make sure **Offprint Save** appears in your extensions list.
+
+## Save an article
+
+1. Open an essay or poem that you can read in Chrome.
+2. Click the Offprint extension icon, or right-click the page and choose **Save to Offprint**.
+3. Return to [the live app](https://magazine-to-kindle.vercel.app/).
+4. Click **Import saved**.
+
+The saved article should appear under **Saved for later**.
+
+The extension only saves text and metadata already visible in the browser. It does not bypass paywalls. You need to be able to read the article in your browser first.
+
+## Create and download an issue
+
+1. Click the articles or poems you want to include under **Saved for later**.
+2. Scroll horizontally through **All pages** to preview the cover, contents, and article pages.
+3. Click **Download EPUB**.
+4. Open the downloaded EPUB with Kindle Previewer, the Kindle app, or send it to your Kindle using Amazon's Send to Kindle service.
+
+## If something does not work
+
+- **Import saved does nothing:** Open `chrome://extensions`, click **Reload** on Offprint Save, then refresh the live app.
+- **The extension cannot save a page:** Try a normal article page. Chrome does not allow extensions to run on some internal browser pages, the Chrome Web Store, and certain PDF viewers.
+- **The article is missing text:** The page may hide its content behind a paywall or render it in a way the simple extractor cannot read.
+- **Images are missing from the EPUB:** Some publications block browser image downloads. The text can still be included.
+
+## Local development
+
+If you want to run the app locally instead of using the live version:
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The production build can be checked locally with:
+Open the local URL printed by Vite. The extension manifest supports both localhost and the deployed app.
+
+To verify a production build:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Deploy the web app
+## Deployment
 
-The web app is a static Vite site. It can be deployed to Vercel, Netlify, Cloudflare Pages, or any static host.
+The web app is a static Vite site. It can be deployed to Vercel, Netlify, Cloudflare Pages, or another static host.
 
-For Vercel:
+For Vercel, import the repository and use:
 
-1. Import this repository into Vercel.
-2. Keep the detected Vite framework settings, or use `npm run build` as the build command.
-3. Use `dist` as the output directory.
-4. Deploy.
+- Build command: `npm run build`
+- Output directory: `dist`
 
-The included `vercel.json` records these settings for repeatable deployments.
-
-## Chrome extension after deployment
-
-The extension is intentionally restricted to the Offprint app origin because its bridge can read the extension's saved queue. After deploying the web app:
-
-1. Open `extension/manifest.json`.
-2. Replace the localhost entries in `content_scripts.matches` with the exact deployed app URL, for example `https://your-domain.example/*`.
-3. Reload the unpacked extension from `chrome://extensions`.
-
-The extension can save readable content from any page where Chrome grants the active-tab permission. It only extracts text and metadata visible in the page; it does not bypass paywalls.
+The included `vercel.json` records these settings.
 
 ## Data and privacy
 
-The app stores saved articles and issues in IndexedDB in the current browser profile. There is no account, server database, or cross-device sync yet. Clearing browser site data removes the local library.
-
-EPUB creation happens in the browser. Images that block cross-origin fetching may be omitted from the exported EPUB.
+Saved articles and issues are stored in IndexedDB in the current browser profile. There is no account, server database, or cross-device sync yet. Clearing browser site data removes the local library.

@@ -13,7 +13,11 @@
   },
   "content_scripts": [
     {
-      "matches": ["http://localhost/*", "http://127.0.0.1/*"],
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "https://magazine-to-kindle.vercel.app/*"
+      ],
       "js": ["content-bridge.js"],
       "run_at": "document_start"
     }
