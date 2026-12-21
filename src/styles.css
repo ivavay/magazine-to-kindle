@@ -1,0 +1,104 @@
+:root {
+  --ink: #242424;
+  --muted: #77736d;
+  --paper: #fffefa;
+  --wash: #f7f6f2;
+  --selected: #eceae4;
+  --line: #d8d5ce;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--wash); }
+body { margin: 0; color: var(--ink); background: var(--wash); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; }
+button { color: inherit; font: inherit; }
+.app-shell { width: min(1160px, 100%); margin: 0 auto; padding: 24px 35px 38px; }
+.loading-screen { min-height: 100vh; display: grid; place-items: center; color: var(--muted); font: 14px Bookerly, Georgia, serif; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 17px; }
+.brand { font-size: 18px; font-weight: 600; letter-spacing: -.05em; }
+.nav-links { display: flex; gap: 26px; color: var(--muted); font-size: 12px; }
+.nav-links span:first-child { color: var(--ink); }
+.topbar-actions { display: flex; align-items: center; gap: 10px; }
+.import-button { border: 0; padding: 5px 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 11px; }
+.import-button:hover:not(:disabled) { color: var(--ink); }
+.import-button:disabled { cursor: wait; opacity: .6; }
+.avatar { width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; font-size: 10px; }
+.heading { padding: 39px 0 25px; }
+.heading h1 { margin: 0; font: 500 clamp(34px, 5vw, 46px)/1 Bookerly, Georgia, serif; letter-spacing: -.06em; }
+.saved-section { margin-bottom: 34px; }
+.section-title { margin: 0 0 12px; font-size: 16px; font-weight: 500; }
+.import-message { margin: -3px 0 10px; color: var(--muted); font-size: 10px; }
+.saved-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: thin; scrollbar-color: #c3c0b8 transparent; }
+.saved-item { flex: 0 0 250px; height: 82px; position: relative; padding: 9px 9px 8px 58px; text-align: left; border: 0; background: var(--paper); cursor: pointer; scroll-snap-align: start; }
+.saved-item:hover { background: #fff; }
+.saved-item.is-selected { background: var(--selected); }
+.saved-image { position: absolute; left: 0; top: 0; width: 46px; height: 100%; overflow: hidden; background: #9eaf9f; }
+.saved-image-real { object-fit: cover; }
+.saved-image::before, .saved-image::after { content: ""; position: absolute; border-radius: 50%; }
+.saved-image::before { width: 130%; height: 80%; left: -25%; top: 18%; background: rgba(221,178,140,.8); transform: rotate(-25deg); }
+.saved-image::after { width: 90%; height: 65%; right: -25%; bottom: -14%; background: rgba(114,140,122,.72); transform: rotate(20deg); }
+.saved-item:nth-child(2) .saved-image { background: #c5b89d; }
+.saved-item:nth-child(2) .saved-image::before { background: rgba(180,193,183,.8); transform: rotate(30deg); }
+.saved-item:nth-child(3) .saved-image { background: #9eafa2; }
+.saved-item:nth-child(3) .saved-image::before { background: rgba(70,94,85,.62); transform: rotate(12deg); top: -25%; }
+.saved-item:nth-child(4) .saved-image { background: #c6a99b; }
+.saved-type { color: var(--muted); font-size: 8px; letter-spacing: .06em; text-transform: uppercase; }
+.saved-title { display: block; max-width: none; margin-top: 6px; font: 13px/1.05 Bookerly, Georgia, serif; }
+.saved-author, .saved-time { display: inline; color: var(--muted); font-size: 8px; }
+.saved-time::before { content: " · "; }
+.library-empty { margin: 4px 0; color: var(--muted); font: 13px Bookerly, Georgia, serif; }
+.saved-add { position: absolute; top: 7px; right: 8px; color: var(--muted); }
+.preview-section { margin-top: 3px; }
+.preview-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.preview-header h2 { margin: 0; font-size: 16px; font-weight: 500; }
+.preview-actions { display: flex; align-items: center; gap: 16px; }
+.export-button { border: 0; padding: 8px 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 11px; }
+.export-button:hover:not(:disabled) { color: var(--ink); }
+.export-button:disabled { cursor: default; opacity: .45; }
+.preview-track { display: flex; align-items: flex-start; gap: 18px; height: calc(60vh + 24px); min-height: 370px; max-height: 560px; overflow-x: auto; overflow-y: hidden; padding: 8px 2px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #c3c0b8 transparent; }
+.empty-preview { flex: 0 0 100%; min-height: 350px; display: grid; place-items: center; text-align: center; color: var(--muted); font: 14px/1.4 Bookerly, Georgia, serif; }
+.empty-preview strong { display: block; color: var(--ink); font-weight: 500; }
+.page-pair { display: contents; }
+.page { flex: 0 0 auto; width: auto; height: 60vh; min-height: 340px; max-height: 520px; aspect-ratio: 1072 / 1448; position: relative; overflow: hidden; padding: 15px; background: var(--paper); border: 1px solid #dedbd3; box-shadow: 0 2px 4px rgba(0,0,0,.04); scroll-snap-align: start; font-family: Bookerly, Georgia, serif; }
+.cover-page { padding: 0; background: #e6e4dd; }
+.cover-collage { position: absolute; inset: 9%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 8px; align-items: center; justify-items: center; }
+.cover-tile { position: relative; width: 100%; aspect-ratio: 1.25; overflow: hidden; border-radius: 999px; background: #9eaf9f; box-shadow: 0 2px 8px rgba(36,36,36,.12); }
+.cover-image-real { display: block; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+.cover-tile::before, .cover-tile::after { content: ""; position: absolute; border-radius: 50%; }
+.cover-tile::before { width: 130%; height: 80%; left: -25%; top: 18%; background: rgba(221,178,140,.8); transform: rotate(-25deg); }
+.cover-tile::after { width: 90%; height: 65%; right: -25%; bottom: -14%; background: rgba(114,140,122,.72); transform: rotate(20deg); }
+.cover-tile:nth-child(2) { background: #c5b89d; }
+.cover-tile:nth-child(2)::before { background: rgba(180,193,183,.8); transform: rotate(30deg); }
+.cover-tile:nth-child(2)::after { background: rgba(171,135,105,.72); }
+.cover-tile:nth-child(3) { background: #9eafa2; }
+.cover-tile:nth-child(3)::before { background: rgba(70,94,85,.62); transform: rotate(12deg); top: -25%; }
+.cover-tile:nth-child(3)::after { background: rgba(224,197,151,.8); }
+.cover-tile:nth-child(4) { background: #c6a99b; }
+.cover-tile:nth-child(4)::before { background: rgba(200,216,200,.85); transform: rotate(-9deg); }
+.cover-tile:nth-child(4)::after { background: rgba(174,125,99,.72); }
+.cover-tile:nth-child(5) { background: #aab7c0; }
+.cover-tile:nth-child(6) { background: #d1b995; }
+.cover-copy { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 15px; color: #252525; mix-blend-mode: multiply; }
+.cover-topline { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.cover-number { font: 8px -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: .08em; }
+.cover-name { font: 500 13px/1 Bookerly, Georgia, serif; letter-spacing: -.02em; }
+.cover-subtitle { max-width: 105px; font: 9px/1.3 -apple-system, BlinkMacSystemFont, sans-serif; }
+.page-kicker { color: var(--muted); font: 9px -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: .07em; text-transform: uppercase; }
+.article-source { display: block; color: var(--muted); font: 9px -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: .03em; }
+.toc-title { width: 100%; margin: 17px 0; font: 500 24px/.95 Bookerly, Georgia, serif; letter-spacing: -.07em; }
+.toc { width: 100%; list-style: none; padding: 0; margin: 0; font: 11px/1.2 Bookerly, Georgia, serif; }
+.toc li { display: flex; gap: 6px; padding: 7px 0; }
+.toc > li > span:first-child { flex: 0 0 12px; width: 12px; color: var(--muted); font: 8px -apple-system, BlinkMacSystemFont, sans-serif; }
+.toc-entry { display: flex; flex: 1 1 auto; width: auto; min-width: 0; flex-direction: column; gap: 3px; }
+.toc-piece-title { display: block; width: 100%; font: 11px/1.15 Bookerly, Georgia, serif; }
+.toc-meta { color: var(--muted); font: 7px/1.2 -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: .02em; }
+.article-page h3 { margin: 17px 0 10px; font: 500 20px/1.02 Bookerly, Georgia, serif; letter-spacing: -.06em; }
+.article-preview-image { display: block; width: 100%; height: 86px; margin: 12px 0 12px; object-fit: cover; }
+.article-text { height: calc(100% - 75px); overflow: hidden; color: #34322f; font: 9px/1.45 Bookerly, Georgia, serif; }
+.article-page .article-text { margin-top: 17px; }
+.article-page.has-image .article-text { height: calc(100% - 190px); }
+.article-text p { margin: 0 0 11px; }
+.article-text.continuation-text { display: block; }
+.article-text.continuation-text p { margin: 0 0 11px; }
+.article-lines { height: 80px; opacity: .8; background: repeating-linear-gradient(to bottom, transparent 0 9px, var(--line) 9px 10px); }
+.page-footer { position: absolute; left: 15px; right: 15px; bottom: 13px; display: flex; justify-content: space-between; color: var(--muted); font: 8px Bookerly, Georgia, serif; }
+@media (max-width: 700px) { .app-shell { padding: 19px 18px 28px; } .nav-links { display: none; } .heading { padding-top: 30px; } .saved-item { flex-basis: 240px; } .page { height: 60vh; } }
