@@ -1,5 +1,5 @@
-![Uploading Screenshot 2026-12-21 at 8.48.32 AM.png…]()
-![Uploading IMG_5179.JPG…]()
+<img width="1399" height="749" alt="Screenshot 2026-12-21 at 8 48 32 AM" src="https://github.com/user-attachments/assets/fa7e7ce4-3274-4cc3-b601-03e99bba381c" />
+<img width="3024" height="4032" alt="IMG_5179" src="https://github.com/user-attachments/assets/c27ae392-53cc-4d62-bf4e-ac0952a92d98" />
 
 
 # Offprint
